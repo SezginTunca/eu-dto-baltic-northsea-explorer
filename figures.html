@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostic Figures — EU DTO Social-Ecological What-If Explorer</title>
+  <style>
+    :root {
+      --navy: #211a52;
+      --blue: #0072B2;
+      --teal: #009E73;
+      --orange: #D55E00;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    header {
+      background: linear-gradient(120deg, var(--navy), #0e7490);
+      color: #fff; padding: 14px 24px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 3px solid #56B4E9;
+    }
+    header h1 { margin: 0; font-size: 1.12rem; font-weight: 700; }
+    header .sub { font-size: 0.78rem; color: #dbeafe; margin-top: 2px; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); color: #fff; text-decoration: none; border-radius: 999px; padding: 5px 12px; font-size: 0.77rem; font-weight: 600; }
+    .pill:hover { background: rgba(255,255,255,0.25); }
+    main { max-width: 1380px; margin: 0 auto; padding: 18px 20px 36px; display: flex; flex-direction: column; gap: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 8px; padding: 11px 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+    .kpi.teal { border-left-color: var(--teal); }
+    .kpi.orange { border-left-color: var(--orange); }
+    .kpi .label { font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: 0.4px; }
+    .kpi .val { font-size: 1.45rem; font-weight: 700; color: var(--navy); margin-top: 3px; }
+    .kpi .note { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .fig-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
+    .fig-hdr { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .fig-hdr h2 { margin: 0; font-size: 0.96rem; color: var(--navy); }
+    .fig-hdr a { font-size: 0.76rem; color: var(--blue); text-decoration: none; font-weight: 600; }
+    .fig-hdr a:hover { text-decoration: underline; }
+    .fig-card img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid #e2e8f0; background: #fff; }
+    .caption { font-size: 0.80rem; color: var(--muted); line-height: 1.48; margin: 10px 0 0; }
+    footer { text-align: center; font-size: 0.76rem; color: var(--muted); padding: 10px 16px 24px; }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Diagnostic Figures — EU DTO Social-Ecological What-If Explorer</h1>
+      <div class="sub">Baltic–North Sea Pilot · 57 Coastline-Clipped ICES Rectangles · 12 Empirical Layers · ODD+D 240-Vessel Fleet ABM</div>
+    </div>
+    <div class="nav-links">
+      <a class="pill" href="index.html">&larr; Live Interactive Map</a>
+      <a class="pill" href="https://github.com/SezginTunca/eu-dto-baltic-northsea-explorer/blob/main/odd_d_protocol.md" target="_blank" rel="noopener">ODD+D Protocol</a>
+      <a class="pill" href="https://github.com/SezginTunca/eu-dto-baltic-northsea-explorer" target="_blank" rel="noopener">GitHub Overview</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Multi-Use Mean CIA</div>
+        <div class="val">93.68</div>
+        <div class="note">vs. 121.89 uncoord. wind · 72.15 strict 30×30</div>
+      </div>
+      <div class="kpi teal">
+        <div class="label">Spatial Justice J(s)</div>
+        <div class="val">0.72</div>
+        <div class="note">vs. 0.57 uncoord. wind · 0.55 strict 30×30</div>
+      </div>
+      <div class="kpi">
+        <div class="label">&lt;12 m SSF Viability (ABM)</div>
+        <div class="val">99.96%</div>
+        <div class="note">vs. 32.4% uncoord. wind · 32.7% strict MPA</div>
+      </div>
+      <div class="kpi orange">
+        <div class="label">WIST Surrogate Speedup</div>
+        <div class="val">743&times;</div>
+        <div class="note">147.1 ms &rarr; 0.20 ms · R&sup2; = 0.97 / 0.90 / 0.66</div>
+      </div>
+    </section>
+
+    <article class="fig-card">
+      <div class="fig-hdr">
+        <h2>Figure P1. Multi-Domain Empirical Baltic–North Sea Spatial Atlas (12 Layers)</h2>
+        <a href="figures/fig_p1_empirical_baltic_northsea_atlas.png" target="_blank" rel="noopener">Open full-resolution PNG &rarr;</a>
+      </div>
+      <img src="figures/fig_p1_empirical_baltic_northsea_atlas.png" alt="Empirical Baltic-North Sea Spatial Atlas" loading="lazy" />
+      <p class="caption">Coastline-clipped Baltic and North Sea planning grid (N = 57 ICES Statistical Rectangles, EPSG:3857) integrating Natural Earth 1:10m coastlines, EMODnet offshore wind leases (n = 184) and subsea pipelines (n = 31), 12 NM territorial seas, ICES 2022 VMS bottom-trawling Swept Area Ratio tiers (4,066 c-squares), commercial fishing ports (n = 120), HELCOM/Natura 2000 MPAs (n = 319), OBIS/GBIF key fish records (n = 507, WoRMS AphiaIDs), mariculture sites (n = 46), ICES DATRAS bottom salinity (n = 296), and survey-weighted ESS9 institutional trust across EEZs.</p>
+    </article>
+
+    <article class="fig-card">
+      <div class="fig-hdr">
+        <h2>Figure P2. Endogenous Fleet Displacement, 3-Way Causal Ablations &amp; Sub-Basin Relief</h2>
+        <a href="figures/fig_p2_causal_ablation_and_subbasin_spillover.png" target="_blank" rel="noopener">Open full-resolution PNG &rarr;</a>
+      </div>
+      <img src="figures/fig_p2_causal_ablation_and_subbasin_spillover.png" alt="Causal Ablations and Sub-Basin Spillover" loading="lazy" />
+      <p class="caption">Panel (a) maps demersal trawling effort spillover under uncoordinated offshore wind expansion (up to +7.92% local peak increase). Panel (b) isolates causal mechanisms against the uncoupled additive baseline (Halpern / HOLAS style) with 90% Monte Carlo confidence intervals (n = 400 draws): omitting SEANERGY co-location weights raises multi-use cumulative impact by +6.47 points (93.68 &rarr; 100.15). Panel (c) compares cell-level impact distributions across all five Baltic–North Sea sub-basins.</p>
+    </article>
+
+    <article class="fig-card">
+      <div class="fig-hdr">
+        <h2>Figure P3. Multi-Objective Policy Pareto Frontier (N = 242) &amp; Sobol Sensitivity</h2>
+        <a href="figures/fig_p3_pareto_frontier_and_sobol_sensitivity.png" target="_blank" rel="noopener">Open full-resolution PNG &rarr;</a>
+      </div>
+      <img src="figures/fig_p3_pareto_frontier_and_sobol_sensitivity.png" alt="Pareto Frontier and Sobol Sensitivity" loading="lazy" />
+      <p class="caption">Panel (a) sweeps offshore wind expansion (1.0–2.0&times;) and MPA protection (12–34%) across single-sector zoning versus SEANERGY co-location (N = 242 policy regimes; 3-objective Pareto-optimal regimes outlined). Panel (b) reports zero-anchored Saltelli–Jansen Sobol first-order (S1) and total-order (ST) sensitivity indices (N base = 512) for mean cumulative impact and Spatial Justice J(s).</p>
+    </article>
+
+    <article class="fig-card">
+      <div class="fig-hdr">
+        <h2>Figure R1. Sub-Basin Cumulative Impact Relief Verification (ggplot2)</h2>
+        <a href="figures/fig_r_subbasin_relief.png" target="_blank" rel="noopener">Open full-resolution PNG &rarr;</a>
+      </div>
+      <img src="figures/fig_r_subbasin_relief.png" alt="Sub-Basin Relief ggplot2 Verification" loading="lazy" />
+      <p class="caption">Independent R verification plot showing mean regional cumulative impact relief (participatory multi-use minus uncoordinated wind) across all five Baltic–North Sea sub-basins (N = 57 ICES cells). Negative values indicate lower cumulative seabed and sectoral pressure under co-location.</p>
+    </article>
+  </main>
+
+  <footer>
+    Dr. Sezgin Tunca, Ph.D. · ORCID <a href="https://orcid.org/0000-0001-6840-1466" target="_blank" rel="noopener">0000-0001-6840-1466</a> ·
+    Underlying source code and harmonized datasets will be archived in open FAIR repositories upon peer-reviewed publication.
+  </footer>
+</body>
+</html>
